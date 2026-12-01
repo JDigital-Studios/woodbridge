@@ -124,6 +124,18 @@
 	</section>
 <?php endif; ?>
 
+<?php
+// Bazaarvoice reviews + AI recap: directly below the pairings/description, above Best Sellers.
+$bv_product_id = function_exists('woodbridge_bv_product_id') ? woodbridge_bv_product_id() : '';
+if ($bv_product_id) : ?>
+	<section class="wine-reviews-section py-[56px] lg:py-[80px]">
+		<div class="container max-w-[1000px]">
+			<div data-bv-show="review_highlights" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
+			<div data-bv-show="reviews" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
+		</div>
+	</section>
+<?php endif; ?>
+
 <?php $items = (get_field('products_slider', 'options')) ? get_field('products_slider', 'options') : get_posts(['post_type' => 'wine', 'posts_per_page' => 6, 'fields' => 'ids']); ?>
 <section class="products-slider-section pt-[56px] pb-[64px]" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="120">
 	<div class="container max-w-[1250px]">

@@ -273,6 +273,11 @@ require get_template_directory() . '/inc/post-types/wines.php';
 require get_template_directory() . '/inc/pear-commerce.php';
 
 /**
+ * Bazaarvoice reviews on wine pages.
+ */
+require get_template_directory() . '/inc/bazaarvoice.php';
+
+/**
  * Add title attribute in menu
  */
 add_filter('nav_menu_link_attributes', function ($atts, $item) {
