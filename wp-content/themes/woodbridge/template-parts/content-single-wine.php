@@ -125,12 +125,12 @@
 <?php endif; ?>
 
 <?php
-// Bazaarvoice reviews + AI recap: directly below the pairings/description, above Best Sellers.
+// Bazaarvoice reviews (the AI review summary renders inside this module once the review_summaries
+// capability is enabled on the deployment): directly below the pairings/description, above Best Sellers.
 $bv_product_id = function_exists('woodbridge_bv_product_id') ? woodbridge_bv_product_id() : '';
 if ($bv_product_id) : ?>
 	<section class="wine-reviews-section py-[56px] lg:py-[80px]">
 		<div class="container max-w-[1000px]">
-			<div data-bv-show="review_highlights" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 			<div data-bv-show="reviews" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 		</div>
 	</section>
