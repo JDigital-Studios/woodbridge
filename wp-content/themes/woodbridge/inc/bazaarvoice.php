@@ -12,7 +12,7 @@
  * this file:
  *   woodbridge_bv_client       default 'woodbridge'
  *   woodbridge_bv_site         default 'main_site'  (BV deployment zone)
- *   woodbridge_bv_environment  default 'production' ('staging' for BV test data)
+ *   woodbridge_bv_environment  default 'staging' (use 'production' when going live)
  *   woodbridge_bv_locale       default 'en_US'
  */
 
@@ -94,7 +94,7 @@ function woodbridge_bv_script()
 		'https://apps.bazaarvoice.com/deployments/%s/%s/%s/%s/bv.js',
 		rawurlencode(apply_filters('woodbridge_bv_client', 'woodbridge')),
 		rawurlencode(apply_filters('woodbridge_bv_site', 'main_site')),
-		rawurlencode(apply_filters('woodbridge_bv_environment', 'production')),
+		rawurlencode(apply_filters('woodbridge_bv_environment', 'staging')),
 		rawurlencode(apply_filters('woodbridge_bv_locale', 'en_US'))
 	);
 
