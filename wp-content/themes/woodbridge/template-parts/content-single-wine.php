@@ -131,6 +131,8 @@ $bv_product_id = function_exists('woodbridge_bv_product_id') ? woodbridge_bv_pro
 if ($bv_product_id) : ?>
 	<section class="wine-reviews-section py-[56px] lg:py-[80px]">
 		<div class="container max-w-[1000px]">
+			<?php // Bazaarvoice only injects its aggregateRating schema when the rating_summary container is on the page. ?>
+			<div class="mb-6 text-center" data-bv-show="rating_summary" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 			<div data-bv-show="reviews" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 		</div>
 	</section>

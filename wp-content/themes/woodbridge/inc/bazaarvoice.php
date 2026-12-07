@@ -101,3 +101,65 @@ function woodbridge_bv_script()
 	echo '<script src="' . esc_url($src) . '" async></script>' . "\n";
 }
 add_action('wp_head', 'woodbridge_bv_script', 20);
+
+/**
+ * Product schema.org JSON-LD for wines that show Bazaarvoice reviews.
+ *
+ * Per Bazaarvoice's schema.org guidance, Product is the top-level type, its @id is
+ * the plain page URL (it must match the @id on the aggregateRating that bv.js injects),
+ * and aggregateRating / review are deliberately NOT emitted here: Bazaarvoice injects
+ * them client-side when the rating_summary and reviews containers are on the page.
+ * Mirrors the Meiomi theme's inc/seo/product-schema.php.
+ */
+function woodbridge_bv_product_schema()
+{
+	if (!is_singular('wine')) {
+		return;
+	}
+
+	$post_id = get_queried_object_id();
+	$bv_id   = woodbridge_bv_product_id($post_id);
+	if (!$bv_id) {
+		return;
+	}
+
+	$title = function_exists('get_field') ? get_field('field_wine_title', $post_id) : '';
+	$title = trim(html_entity_decode(wp_strip_all_tags((string) ($title ?: get_the_title($post_id))), ENT_QUOTES, 'UTF-8'));
+	if (stripos($title, 'woodbridge') !== 0) {
+		$title = 'Woodbridge ' . $title;
+	}
+
+	$schema = [
+		'@context' => 'https://schema.org',
+		'@type'    => 'Product',
+		'@id'      => get_permalink($post_id),
+		'name'     => $title,
+		'url'      => get_permalink($post_id),
+		'brand'    => ['@type' => 'Brand', 'name' => 'Woodbridge by Robert Mondavi'],
+		'sku'      => $bv_id,
+		'mpn'      => $bv_id,
+	];
+
+	if (function_exists('get_field')) {
+		$image_id = get_field('field_wine_bottle_image', $post_id);
+		$image    = $image_id ? wp_get_attachment_image_url($image_id, 'full') : '';
+		if ($image) {
+			$schema['image'] = $image;
+		}
+
+		$description = trim(html_entity_decode(wp_strip_all_tags((string) get_field('field_wine_description', $post_id)), ENT_QUOTES, 'UTF-8'));
+		if ($description !== '') {
+			$schema['description'] = $description;
+		}
+
+		$upc = preg_replace('/\D/', '', (string) get_field('field_wine_upc', $post_id));
+		if (strlen($upc) === 12) {
+			$schema['gtin12'] = $upc;
+		}
+	}
+
+	echo '<script type="application/ld+json" class="woodbridge-product-schema">'
+		. wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+		. '</script>' . "\n";
+}
+add_action('wp_head', 'woodbridge_bv_product_schema', 1);
