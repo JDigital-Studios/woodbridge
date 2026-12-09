@@ -10,6 +10,7 @@
  */
 ?>
 
+<?php $bv_product_id = function_exists('woodbridge_bv_product_id') ? woodbridge_bv_product_id() : ''; ?>
 <section class="hero-varietal-section pt-[30px]">
 	<div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="180">
 		<?php if (get_field('field_wine_location')) : ?>
@@ -19,6 +20,9 @@
 			<h3 class="md:hidden text-35 lg:text-40 leading-[1.14em] text-center px-5 mb-3"><?php echo get_field('field_wine_title'); ?></h3>
 		<?php else : ?>
 			<h3 class="md:hidden text-35 lg:text-40 leading-[1.14em] text-center px-5 mb-3"><?php the_title(); ?></h3>
+		<?php endif; ?>
+		<?php if ($bv_product_id) : // Bazaarvoice star rating under the title (mobile copy; carries the schema markup). ?>
+			<div class="md:hidden flex justify-center px-5 mb-4" data-bv-show="rating_summary" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 		<?php endif; ?>
 	</div>
 	<div class="flex flex-wrap items-center">
@@ -65,6 +69,9 @@
 					<h3 class="md-down:hidden text-35 lg:text-40 leading-[1.14em] mb-3"><?php echo get_field('field_wine_title'); ?></h3>
 				<?php else : ?>
 					<h3 class="md-down:hidden text-35 lg:text-40 leading-[1.14em] mb-3"><?php the_title(); ?></h3>
+				<?php endif; ?>
+				<?php if ($bv_product_id) : // Desktop copy: data-bv-seo="false" so the schema.org markup is only injected once. ?>
+					<div class="md-down:hidden flex justify-center mb-4" data-bv-show="rating_summary" data-bv-seo="false" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 				<?php endif; ?>
 				<?php if (get_field('field_wine_description')) : ?>
 					<div class="entry"><?php echo get_field('field_wine_description'); ?></div>
@@ -127,12 +134,9 @@
 <?php
 // Bazaarvoice reviews (the AI review summary renders inside this module once the review_summaries
 // capability is enabled on the deployment): directly below the pairings/description, above Best Sellers.
-$bv_product_id = function_exists('woodbridge_bv_product_id') ? woodbridge_bv_product_id() : '';
 if ($bv_product_id) : ?>
 	<section class="wine-reviews-section py-[56px] lg:py-[80px]">
 		<div class="container max-w-[1000px]">
-			<?php // Bazaarvoice only injects its aggregateRating schema when the rating_summary container is on the page. ?>
-			<div class="mb-6 text-center" data-bv-show="rating_summary" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 			<div data-bv-show="reviews" data-bv-product-id="<?php echo esc_attr($bv_product_id); ?>"></div>
 		</div>
 	</section>
