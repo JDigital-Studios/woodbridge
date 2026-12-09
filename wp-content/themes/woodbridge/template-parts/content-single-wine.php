@@ -70,6 +70,16 @@
 					<div class="entry"><?php echo get_field('field_wine_description'); ?></div>
 				<?php endif; ?>
 			</div>
+			<?php // Pear retailer list: sits where the MikMak widget used to be (under the description), with its headline. ?>
+			<style>
+				.wine-pear-locator { max-width: 480px; margin: 32px auto 0; padding: 0 20px; text-align: center; }
+				.wine-pear-locator__title { margin: 0 0 24px; }
+				.wine-pear-locator #pear-pdp-target { width: 100%; }
+			</style>
+			<div class="wine-pear-locator">
+				<h2 class="wine-pear-locator__title text-35 !leading-[1.14em] text-center px-5"><?php esc_html_e('Find in store', 'woodbridge'); ?></h2>
+				<div id="pear-pdp-target"></div>
+			</div>
 			<?php
 			// Old MikMak block. Kept so it can be restored.
 			if (false) :
@@ -83,17 +93,6 @@
 			<?php endif;
 			endif; ?>
 		</div>
-	</div>
-	<?php // Pear retailer list: centered under the bottle and description, with a headline. No outline. ?>
-	<style>
-		.wine-pear-locator { max-width: 480px; margin: 40px auto 0; padding: 0 20px; text-align: center; }
-		.wine-pear-locator__title { margin: 0 0 24px; }
-		.wine-pear-locator #pear-pdp-target { width: 100%; }
-		@media (min-width: 1024px) { .wine-pear-locator { margin-top: 56px; } }
-	</style>
-	<div class="wine-pear-locator" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-		<h2 class="wine-pear-locator__title text-35 !leading-[1.14em] text-center px-5"><?php esc_html_e('Find in store', 'woodbridge'); ?></h2>
-		<div id="pear-pdp-target"></div>
 	</div>
 </section>
 
