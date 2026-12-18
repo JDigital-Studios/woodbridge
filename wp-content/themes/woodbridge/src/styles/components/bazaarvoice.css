@@ -53,9 +53,7 @@
 }
 
 /* Reviewer name: bold */
-[data-bv-show="reviews"] [class*="UserNickname"],
-[data-bv-show="reviews"] [class*="nickname"],
-[data-bv-show="reviews"] [class*="Nickname"] {
+[data-bv-show="reviews"] span[class*="1r4hv38-0"] {
 	font-weight: 700 !important;
 }
 
