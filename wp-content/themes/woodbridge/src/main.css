@@ -7,6 +7,7 @@
 @import 'styles/components/buttons.css';
 @import 'styles/components/forms.css';
 @import 'styles/components/hero-video.css';
+@import 'styles/components/bazaarvoice.css';
 
 @import 'styles/components/tiny-slider.css';
 @import '../node_modules/aos/dist/aos.css';

@@ -1,0 +1,80 @@
+/**
+ * Bazaarvoice reviews styling (Woodbridge R&R mockup, XD "TWG018_Woodbridge Bazaar Voice Mockup").
+ *
+ * BV renders into the regular DOM here (no shadow root), so plain CSS works.
+ * Everything is scoped under [data-bv-show] and uses !important because BV
+ * injects its own styled-components CSS. Change the variables to retune fonts.
+ */
+[data-bv-show] {
+	--bv-title-font: 'futura-pt', 'Futura', Arial, sans-serif;
+	--bv-body-font: 'Times New Roman', Times, serif;
+	--bv-cream: #fdf8f4;
+	--bv-panel: #f2efec;
+}
+
+/* Base: all BV text uses the body font at 11px, black */
+[data-bv-show="reviews"],
+[data-bv-show="reviews"] * {
+	font-family: var(--bv-body-font) !important;
+	color: #000 !important;
+}
+
+[data-bv-show="reviews"] p,
+[data-bv-show="reviews"] span,
+[data-bv-show="reviews"] li,
+[data-bv-show="reviews"] label,
+[data-bv-show="reviews"] a,
+[data-bv-show="reviews"] button,
+[data-bv-show="reviews"] select,
+[data-bv-show="reviews"] input {
+	font-size: 11px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+}
+
+/* Section headings (Reviews, Rating Snapshot, Filter Reviews ...) */
+[data-bv-show="reviews"] h2,
+[data-bv-show="reviews"] h3[class*="16j1lpy"] {
+	font-family: var(--bv-title-font) !important;
+	font-weight: 500 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.6px !important;
+}
+[data-bv-show="reviews"] h2 { font-size: 22px !important; }
+[data-bv-show="reviews"] h3[class*="16j1lpy"] { font-size: 13px !important; }
+
+/* Individual review title: Futura PT Medium 15px uppercase 0.6px */
+[data-bv-show="reviews"] h3[class*="16dr7i1-17"] {
+	font-family: var(--bv-title-font) !important;
+	font-size: 15px !important;
+	font-weight: 500 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.6px !important;
+}
+
+/* Reviewer name: bold */
+[data-bv-show="reviews"] [class*="UserNickname"],
+[data-bv-show="reviews"] [class*="nickname"],
+[data-bv-show="reviews"] [class*="Nickname"] {
+	font-weight: 700 !important;
+}
+
+/* Backgrounds */
+[data-bv-show="reviews"] { background-color: var(--bv-cream) !important; }
+
+/* Inputs and dropdowns: 1px black, 7px radius */
+[data-bv-show="reviews"] select,
+[data-bv-show="reviews"] input[type="text"],
+[data-bv-show="reviews"] input[type="search"],
+[data-bv-show="reviews"] textarea {
+	border: 1px solid #000 !important;
+	border-radius: 7px !important;
+	background-color: var(--bv-cream) !important;
+}
+
+/* Rating summary (above the fold) */
+[data-bv-show="rating_summary"],
+[data-bv-show="rating_summary"] * {
+	font-family: var(--bv-body-font) !important;
+	color: #000 !important;
+}
