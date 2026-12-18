@@ -76,3 +76,23 @@
 	font-family: var(--bv-body-font) !important;
 	color: #000 !important;
 }
+
+/* Stars inline: Tailwind preflight sets svg { display: block }, which stacks BV's star SVGs */
+[data-bv-show] svg {
+	display: inline-block !important;
+	vertical-align: middle;
+}
+[data-bv-show] abbr[class*="reme6t"] {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center;
+	float: none !important;
+	width: auto !important;
+}
+[data-bv-show] .bv_stars_component_container {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center;
+}
