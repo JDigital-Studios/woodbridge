@@ -108,7 +108,7 @@
 
 /* Carousel arrows: same line weight as other outlines, centered chevron, tan fill */
 [data-bv-show="reviews"] button[class*="11cxkec-2"] {
-	border: 2px solid #000 !important;
+	border: 1px solid #000 !important;
 	background-color: var(--bv-panel) !important;
 	display: flex !important;
 	align-items: center;
@@ -338,4 +338,52 @@
 /* Review form: unselected rating squares are tan, not grey (selected ones stay black) */
 .bv-ips-modal-window div[class*="5ateei-2"][aria-checked="false"]:not([class*="kfVSKw"]) {
 	background-color: var(--bv-cream);
+}
+
+/* ==========================================================================
+   Round 3 (Asana feedback, 12/21 PM)
+   ========================================================================== */
+
+/* Dropdown options: BV paints the highlighted option dark on an inner span */
+[data-bv-show="reviews"] [role="option"] > span,
+[data-bv-show="reviews"] [role="option"] > span * {
+	background-color: transparent !important;
+}
+[data-bv-show="reviews"] [role="option"]:hover,
+[data-bv-show="reviews"] [role="option"]:focus,
+[data-bv-show="reviews"] [role="option"]:has(> span:focus) {
+	background-color: var(--bv-panel) !important;
+	outline: none !important;
+}
+
+/* Remove "X out of X reviewers recommend this product" */
+[data-bv-show="reviews"] #bv-reviews-overall-ratings-container [class*="2gic5k-0"] {
+	display: none !important;
+}
+
+/* Review form: one tan background, including header, fields and mic strip */
+.bv-ips-modal-window {
+	background-image: none !important;
+}
+.bv-ips-modal-window input[type="text"],
+.bv-ips-modal-window input[type="email"],
+.bv-ips-modal-window textarea,
+.bv-ips-modal-window select,
+.bv-ips-modal-window button[class*="fcfzqw"],
+.bv-ips-modal-window div[class*="fcfzqw-2"],
+.bv-ips-modal-window div:has(> textarea) + div {
+	background-color: var(--bv-cream) !important;
+}
+
+/* Review form: step numbers sit on tan so they are legible */
+.bv-ips-modal-window div[class*="s5smq6-0"] {
+	background-color: var(--bv-panel) !important;
+}
+
+/* Review form: submit reads "Submit" in Times */
+.bv-ips-modal-window button[class*="p5n3bz-0"],
+.bv-ips-modal-window button[class*="p5n3bz-0"] * {
+	font-family: var(--bv-body-font) !important;
+	text-transform: capitalize !important;
+	letter-spacing: 0 !important;
 }
