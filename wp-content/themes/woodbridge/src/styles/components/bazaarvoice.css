@@ -395,3 +395,14 @@
 	position: relative;
 	top: 3px;
 }
+
+/* Helpful? row: label, counts and Report share the icons' centre line */
+[data-bv-show="reviews"] .bv-feedback-container [class*="v2pr51-2"],
+[data-bv-show="reviews"] .bv-feedback-container button[class*="report"] {
+	position: relative;
+	top: 6px;
+}
+[data-bv-show="reviews"] .bv-feedback-container button[class*="314f1h-0"] span[class*="314f1h-1"],
+[data-bv-show="reviews"] .bv-feedback-container button[class*="1tt2trz-0"] span[class*="1tt2trz-1"] {
+	top: 5px;
+}
