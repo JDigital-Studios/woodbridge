@@ -387,3 +387,11 @@
 	text-transform: capitalize !important;
 	letter-spacing: 0 !important;
 }
+
+/* Optical centering: Times sits high next to the gift and thumb icons */
+[data-bv-show="reviews"] button[class*="i18wyj-4"] [class*="1y8lyw5-2"],
+[data-bv-show="reviews"] .bv-feedback-container button[class*="314f1h-0"] span,
+[data-bv-show="reviews"] .bv-feedback-container button[class*="1tt2trz-0"] span {
+	position: relative;
+	top: 3px;
+}

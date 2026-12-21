@@ -10,7 +10,7 @@
  * @since 1.0
  */
 
-define('WOODBRIDGE_VER', '1.1.11');
+define('WOODBRIDGE_VER', '1.1.12');
 
 /**
  * Block system constants — change these when reusing on a new theme.
