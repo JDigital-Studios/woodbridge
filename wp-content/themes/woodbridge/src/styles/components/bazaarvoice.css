@@ -321,3 +321,21 @@
 .bv-ips-modal-window button[class*="fcfzqw"] svg path {
 	fill: #000 !important;
 }
+
+/* Helpful? row: keep the (0) counts on the same line as the thumb icons */
+[data-bv-show="reviews"] .bv-feedback-container button[class*="314f1h-0"],
+[data-bv-show="reviews"] .bv-feedback-container button[class*="1tt2trz-0"] {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 4px !important;
+	line-height: 1 !important;
+}
+[data-bv-show="reviews"] .bv-feedback-container button span {
+	line-height: 1 !important;
+	vertical-align: middle !important;
+}
+
+/* Review form: unselected rating squares are tan, not grey (selected ones stay black) */
+.bv-ips-modal-window div[class*="5ateei-2"][aria-checked="false"]:not([class*="kfVSKw"]) {
+	background-color: var(--bv-cream);
+}
