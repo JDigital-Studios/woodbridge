@@ -205,3 +205,119 @@
 [data-bv-show="reviews"] [role="listbox"] li[aria-selected="true"] {
 	background-color: var(--bv-panel) !important;
 }
+
+/* ==========================================================================
+   Review submission form (BV in-page submission modal, outside [data-bv-show])
+   Reference: Meiomi. Headers Futura caps, body Times, tan/white, black submit.
+   ========================================================================== */
+.bv-ips-modal-window {
+	--bv-title-font: 'futura-pt', 'Futura', Arial, sans-serif;
+	--bv-body-font: 'Times New Roman', Times, serif;
+	--bv-cream: #fdf8f4;
+	--bv-panel: #f2efec;
+	background-color: var(--bv-cream) !important;
+}
+.bv-ips-modal-window,
+.bv-ips-modal-window * {
+	font-family: var(--bv-body-font) !important;
+	color: #000 !important;
+}
+.bv-ips-modal-window input,
+.bv-ips-modal-window textarea,
+.bv-ips-modal-window select,
+.bv-ips-modal-window button,
+.bv-ips-modal-window p,
+.bv-ips-modal-window span,
+.bv-ips-modal-window a {
+	font-size: 14px;
+}
+
+/* Everything inside the form sits on tan/white (no grey, no blue) */
+.bv-ips-modal-window fieldset,
+.bv-ips-modal-window form,
+.bv-ips-modal-window header,
+.bv-ips-modal-window div[class*="7ljeij"] {
+	background-color: var(--bv-cream) !important;
+}
+.bv-ips-modal-window input[type="text"],
+.bv-ips-modal-window input[type="email"],
+.bv-ips-modal-window textarea,
+.bv-ips-modal-window select {
+	background-color: #fff !important;
+	border: 1px solid #000 !important;
+	border-radius: 7px !important;
+}
+.bv-ips-modal-window button[class*="fcfzqw"] {
+	background-color: #fff !important;
+}
+.bv-ips-modal-window [class*="fcfzqw"] ~ *,
+.bv-ips-modal-window div:has(> textarea) + div {
+	background-color: #fff !important;
+}
+
+/* Headers: Futura, all caps */
+.bv-ips-modal-window h2,
+.bv-ips-modal-window h3,
+.bv-ips-modal-window legend,
+.bv-ips-modal-window label[class*="1nj9nk7-2"] {
+	font-family: var(--bv-title-font) !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.6px !important;
+	font-weight: 500 !important;
+}
+.bv-ips-modal-window h2 span {
+	font-family: var(--bv-title-font) !important;
+	text-transform: uppercase !important;
+	font-weight: 500 !important;
+}
+/* Product title was too big */
+.bv-ips-modal-window span[class*="r8pfgm-3"] {
+	font-size: 18px !important;
+	line-height: 1.2 !important;
+}
+.bv-ips-modal-window span[class*="r8pfgm-4"] {
+	font-size: 12px !important;
+}
+
+/* Step number: circle, not oval */
+.bv-ips-modal-window div[class*="s5smq6-0"] {
+	width: 26px !important;
+	height: 26px !important;
+	min-width: 26px;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50% !important;
+	border-color: #000 !important;
+	line-height: 1 !important;
+	padding: 0 !important;
+}
+
+/* Star rating buttons in the form: tan, black outline */
+.bv-ips-modal-window button[class*="hn2bh6"] {
+	background-color: var(--bv-cream);
+}
+
+/* Submit: black */
+.bv-ips-modal-window button[class*="p5n3bz-0"] {
+	background-color: #000 !important;
+	border: 1px solid #000 !important;
+	color: #fff !important;
+	font-family: var(--bv-title-font) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+}
+.bv-ips-modal-window button[class*="p5n3bz-0"] * {
+	color: #fff !important;
+}
+.bv-ips-modal-window button[class*="p5n3bz-0"]:hover {
+	background-color: #333 !important;
+}
+
+/* Voice (mic) icon: black, not blue */
+.bv-ips-modal-window button[class*="fcfzqw"] svg circle {
+	stroke: #000 !important;
+}
+.bv-ips-modal-window button[class*="fcfzqw"] svg path {
+	fill: #000 !important;
+}
