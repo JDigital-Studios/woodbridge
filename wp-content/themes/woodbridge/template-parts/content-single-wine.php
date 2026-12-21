@@ -21,9 +21,9 @@
 			<h3 class="md:hidden text-35 lg:text-40 leading-[1.14em] text-center px-5 mb-3"><?php the_title(); ?></h3>
 		<?php endif; ?>
 	</div>
-	<div class="flex flex-wrap items-center">
+	<div class="flex flex-wrap items-center md:items-start">
 		<?php if (get_field('varietals')) : ?>
-			<div class="w-full md:w-1/2 relative pb-5 lg-down:mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+			<div class="w-full md:w-1/2 relative md:sticky md:top-[110px] md:self-start pb-5 lg-down:mb-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
 				<div class="absolute bottom-0 left-0 w-full h-[56%] z-[-1]" style="background-color: <?php echo get_field('field_wine_color_picker'); ?>"></div>
 				<?php /* HIDDEN FOR LAUNCH
 				if (get_field('field_wine_points_image')) : $points_image = wp_get_attachment_image_url(get_field('field_wine_points_image'), 'full'); ?>
