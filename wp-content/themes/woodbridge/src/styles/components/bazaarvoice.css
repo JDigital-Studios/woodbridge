@@ -406,3 +406,9 @@
 [data-bv-show="reviews"] .bv-feedback-container button[class*="1tt2trz-0"] span[class*="1tt2trz-1"] {
 	top: 5px;
 }
+
+/* Selected-option checkmark must read on the tan highlight */
+[data-bv-show="reviews"] [role="option"] svg path {
+	fill: #000 !important;
+	stroke: #000 !important;
+}
