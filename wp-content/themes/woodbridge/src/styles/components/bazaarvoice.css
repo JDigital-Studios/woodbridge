@@ -468,3 +468,31 @@
 	font-size: 12px !important;
 	white-space: nowrap;
 }
+
+/* Review pagination arrows (the pair in the Asana screenshot): 1px line, tan, centred */
+[data-bv-show="reviews"] ul[class*="zv3ryj-1"] .prev,
+[data-bv-show="reviews"] ul[class*="zv3ryj-1"] .next {
+	border-width: 1px !important;
+	border-style: solid !important;
+	border-color: #000 !important;
+	background-color: var(--bv-panel) !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	padding: 0 !important;
+}
+
+/* Beat BV's own .bv_main_container .bv_button_* rules in the rating summary */
+[data-bv-show="rating_summary"] .bv_main_container button[class*="bv_"],
+[data-bv-show="rating_summary"] .bv_main_container button[class*="bv_"] * {
+	font-family: var(--bv-title-font) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.6px !important;
+}
+
+/* Keep the selected sort label from truncating at the larger size */
+[data-bv-show="reviews"] div[class*="13ijx62-8"] {
+	font-size: 13px !important;
+}
