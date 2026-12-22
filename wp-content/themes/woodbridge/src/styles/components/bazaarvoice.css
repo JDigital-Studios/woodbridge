@@ -12,7 +12,7 @@
 	--bv-panel: #f2efec;
 }
 
-/* Base: all BV text uses the body font at 11px, black */
+/* Base: all BV text uses the body font at 15px, black */
 [data-bv-show="reviews"],
 [data-bv-show="reviews"] * {
 	font-family: var(--bv-body-font) !important;
@@ -27,7 +27,7 @@
 [data-bv-show="reviews"] button,
 [data-bv-show="reviews"] select,
 [data-bv-show="reviews"] input {
-	font-size: 11px !important;
+	font-size: 15px !important;
 	font-weight: 400 !important;
 	letter-spacing: 0 !important;
 }
@@ -43,10 +43,10 @@
 [data-bv-show="reviews"] h2 { font-size: 22px !important; }
 [data-bv-show="reviews"] h3[class*="16j1lpy"] { font-size: 13px !important; }
 
-/* Individual review title: Futura PT Medium 15px uppercase 0.6px */
+/* Individual review title: Futura PT Medium 18px uppercase 0.6px */
 [data-bv-show="reviews"] h3[class*="16dr7i1-17"] {
 	font-family: var(--bv-title-font) !important;
-	font-size: 15px !important;
+	font-size: 18px !important;
 	font-weight: 500 !important;
 	text-transform: uppercase !important;
 	letter-spacing: 0.6px !important;
@@ -133,8 +133,8 @@
 	vertical-align: middle;
 }
 
-/* Remove Quality / Value of Product (summary and per-review) */
-[data-bv-show="reviews"] [class*="di1qf-0"] {
+/* Quality / Value of Product: hidden in the top summary, shown on each review */
+[data-bv-show="reviews"] #bv-reviews-overall-ratings-container [class*="di1qf-0"] {
 	display: none !important;
 }
 
@@ -411,4 +411,36 @@
 [data-bv-show="reviews"] [role="option"] svg path {
 	fill: #000 !important;
 	stroke: #000 !important;
+}
+
+/* ==========================================================================
+   Round 4 (Asana feedback, 12/22)
+   ========================================================================== */
+
+/* "4.4 (281) Write a review": Futura caps with a hover state */
+[data-bv-show="rating_summary"] button,
+[data-bv-show="rating_summary"] button * {
+	font-family: var(--bv-title-font) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.6px !important;
+}
+[data-bv-show="rating_summary"] button {
+	transition: opacity 0.2s;
+}
+[data-bv-show="rating_summary"] button:hover,
+[data-bv-show="rating_summary"] button:focus-visible {
+	opacity: 0.55;
+	text-decoration: none !important;
+}
+
+/* Rating hover popover (appended to body): black "Read X Reviews" button */
+#bv_components_histogram button {
+	background-color: #000 !important;
+	border-color: #000 !important;
+	color: #fff !important;
+}
+#bv_components_histogram button:hover {
+	background-color: #333 !important;
 }
