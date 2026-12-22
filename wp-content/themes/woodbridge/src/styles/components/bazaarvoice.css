@@ -458,3 +458,13 @@
 [data-bv-show="reviews"] [role="option"] * {
 	font-size: 15px !important;
 }
+
+/* Free-product badge stays on one line in the narrow reviewer column */
+[data-bv-show="reviews"] button[class*="i18wyj-4"] {
+	gap: 6px;
+	text-align: left;
+}
+[data-bv-show="reviews"] button[class*="i18wyj-4"] [class*="1y8lyw5-2"] {
+	font-size: 12px !important;
+	white-space: nowrap;
+}
