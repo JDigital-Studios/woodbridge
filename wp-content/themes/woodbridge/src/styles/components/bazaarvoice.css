@@ -134,7 +134,7 @@
 }
 
 /* Quality / Value of Product: hidden in the top summary, shown on each review */
-[data-bv-show="reviews"] #bv-reviews-overall-ratings-container [class*="di1qf-0"] {
+[data-bv-show="reviews"] div[class*="di1qf-0"]:has(h3) {
 	display: none !important;
 }
 
@@ -443,4 +443,18 @@
 }
 #bv_components_histogram button:hover {
 	background-color: #333 !important;
+}
+
+/* Copy BV sizes on plain divs (review body, filters, counts, secondary ratings) */
+[data-bv-show="reviews"] div[class*="16dr7i1-3"],
+[data-bv-show="reviews"] div[class*="16dr7i1-3"] *,
+[data-bv-show="reviews"] div[class*="16dr7i1-5"],
+[data-bv-show="reviews"] div[class*="di1qf-3"],
+[data-bv-show="reviews"] div[class*="di1qf-6"],
+[data-bv-show="reviews"] div[class*="1wzl89g-0"],
+[data-bv-show="reviews"] div[class*="11r39gb-2"],
+[data-bv-show="reviews"] div[class*="13ijx62-8"],
+[data-bv-show="reviews"] div[class*="v2pr51-2"],
+[data-bv-show="reviews"] [role="option"] * {
+	font-size: 15px !important;
 }
